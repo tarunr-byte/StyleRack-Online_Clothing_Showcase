@@ -1,0 +1,9 @@
+{
+  "name": "stylerack-showcase",
+  "version": "2.0.0",
+  "description": "STYLERACK — South Indian Traditional & Modern Couture Runway & 3D Studio Showcase",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

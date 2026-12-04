@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  background-color: #FFFFFF;
+  color: #111111;
+  overflow: hidden;
+  height: 100vh;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible Keyboard Focus Ring */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+/* Hide Horizontal Scrollbar on Sub-Category Ribbon */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cool Studio Cyclorama for Runway Stage */
+.runway-cyclorama {
+  background: linear-gradient(180deg, #F6F8FB 0%, #EEF2F7 72%, #F8F9FB 100%);
+}
+
+/* Warm Neutral Studio Cyclorama for 3-Angle Detail View */
+.studio-cyclorama {
+  background: radial-gradient(ellipse 85% 75% at 50% 44%, #F0F1F3 0%, #E8E9EB 60%, #DCDDE0 100%);
+}
+
+/* Custom Floating Pill Cursor over Runway Stage */
+#runway-pill-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 54px;
+  height: 30px;
+  border: 1.4px solid rgba(17, 17, 17, 0.85);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(0.85);
+  transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(1px);
+  will-change: transform, opacity;
+}
+
+#runway-pill-cursor.visible {
+  opacity: 1;
+}
+
+#runway-pill-cursor.dragging {
+  width: 64px;
+  height: 26px;
+  background-color: rgba(17, 17, 17, 0.06);
+}
+
+/* Runway 3D-2D Stage */
+#runway-stage {
+  touch-action: pan-y;
+}
+
+.runway-character-node {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+  user-select: none;
+  outline-offset: 4px;
+}
+
+@media (max-width: 639px) {
+  .runway-character-node {
+    bottom: 13%;
+    height: clamp(230px, 42vh, 360px) !important;
+  }
+}
+
+/* Grounded Radial Floor Shadow */
+.floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(17, 24, 39, 0.22) 0%, rgba(17, 24, 39, 0.08) 45%, rgba(17, 24, 39, 0) 74%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Seamless Studio Photography Blending & Edge Feathering */
+.studio-photo-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.05) brightness(1.04);
+  -webkit-mask-image: radial-gradient(ellipse 74% 88% at 50% 50%, #000 58%, rgba(0,0,0,0.85) 76%, transparent 98%);
+  mask-image: radial-gradient(ellipse 74% 88% at 50% 50%, #000 58%, rgba(0,0,0,0.85) 76%, transparent 98%);
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.studio-closeup-feather {
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) brightness(1.03);
+  -webkit-mask-image: linear-gradient(to top, #000 68%, rgba(0,0,0,0.85) 85%, transparent 100%),
+                      linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to top, #000 68%, rgba(0,0,0,0.85) 85%, transparent 100%),
+              linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+  object-fit: cover;
+  object-position: center 15%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.rail-photo-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) brightness(1.03);
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Studio View Entrance/Exit & 3D Multi-Plane Perspective */
+#studio-view {
+  opacity: 0;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#studio-view.studio-open {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .studio-3d-viewport {
+    perspective: 1500px;
+    perspective-origin: 50% 50%;
+  }
+
+  .studio-3d-world {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .studio-plane {
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+    will-change: transform, opacity;
+  }
+}
+
+@media (max-width: 767px) {
+  .studio-plane {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+}
+
+/* Giant Pale Serif Watermark */
+.studio-watermark-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(5rem, 15vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: rgba(20, 20, 20, 0.075);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Subtle Custom Scrollbar for Right Garment Rail */
+.rail-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.rail-scroll::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+.rail-scroll::-webkit-scrollbar-thumb {
+  background: #E2E5EA;
+}
+
+/* Smooth Rail Cross-Fade */
+.rail-fade {
+  animation: railFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes railFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Toast Animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.toast-show {
+  animation: toastIn 0.25s ease forwards;
+}
+
+/* Mobile Fallback for smaller screens */
+@media (max-width: 1023px) {
+  html, body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: auto;
+  }
+  #runway-pill-cursor {
+    display: none !important;
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

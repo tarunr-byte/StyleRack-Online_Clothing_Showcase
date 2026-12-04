@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STYLERACK — South Indian &amp; Modern Couture Showcase</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/tailwind-config.js"></script>
+
+  <!-- Google Fonts: Playfair Display (Studio Watermark Serif) + Inter & Montserrat (Luxury Editorial Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Application Data & Engine -->
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body class="bg-white text-[#111111] selection:bg-neutral-900 selection:text-white">
+
+  <!-- FLOATING OVAL PILL CURSOR FOR RUNWAY STAGE -->
+  <div id="runway-pill-cursor" aria-hidden="true">
+    <span class="w-1 h-1 rounded-full bg-neutral-900/60"></span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: HOMEPAGE — SOUTH INDIAN TRADITIONAL & MODERN RUNWAY             -->
+  <!-- ======================================================================= -->
+  <div id="runway-view" class="relative z-10 isolate flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
+
+    <!-- TWO-TIER NAVIGATION: COLLECTION FILTER + 14 DRESS CATEGORIES -->
+    <header class="bg-white border-b border-[#EAECEF] z-30 shrink-0">
+      <!-- Row 1: Brand + Primary Collection Tabs + Utilities -->
+      <div class="w-full px-5 sm:px-8 h-12 flex items-center justify-between gap-4">
+        <!-- Left: Brand Wordmark -->
+        <button type="button" onclick="resetToRunway()" class="text-[13px] sm:text-[14px] font-bold tracking-[0.22em] text-[#111111] hover:opacity-70 transition-opacity shrink-0">
+          STYLERACK
+        </button>
+
+        <!-- Center: Collection Filter Tabs (Desktop) -->
+        <nav aria-label="Collection filter" class="hidden md:flex items-center space-x-8 text-[9.5px] tracking-[0.22em]">
+          <button type="button" onclick="setCollectionFilter('ALL')" data-col="ALL" aria-pressed="true" class="col-btn font-bold text-[#111111] transition-colors">ALL (14)</button>
+          <button type="button" onclick="setCollectionFilter('TRADITIONAL')" data-col="TRADITIONAL" aria-pressed="false" class="col-btn font-medium text-[#8A909A] hover:text-[#111111] transition-colors">TRADITIONAL (7)</button>
+          <button type="button" onclick="setCollectionFilter('MODERN')" data-col="MODERN" aria-pressed="false" class="col-btn font-medium text-[#8A909A] hover:text-[#111111] transition-colors">MODERN (7)</button>
+        </nav>
+
+        <!-- Right: Utility Controls -->
+        <div class="flex items-center space-x-3 sm:space-x-5 text-[9.5px] font-medium tracking-[0.18em] text-[#111111] shrink-0">
+          <button type="button" id="btn-open-search" onclick="openSearchModal(this)" aria-label="Search garments" class="min-w-[28px] min-h-[28px] flex items-center justify-center hover:opacity-60 transition-opacity">
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="M20 20l-4-4" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <button type="button" id="btn-open-wishlist" onclick="openWishlistDrawer(this)" aria-label="Open wishlist" class="min-h-[28px] flex items-center gap-1 px-1 hover:opacity-60 transition-opacity">
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M12 20.5s-7.5-4.8-9.5-9.2C1.1 8.1 3 5 6.2 5c2 0 3.5 1.1 4.3 2.4h3c.8-1.3 2.3-2.4 4.3-2.4 3.2 0 5.1 3.1 3.7 6.3-2 4.4-9.5 9.2-9.5 9.2z" stroke-linejoin="round" />
+            </svg>
+            <span id="header-wish-count" class="text-[9px] text-neutral-500">0</span>
+          </button>
+
+          <button type="button" id="btn-open-bag" onclick="openBagDrawer(this)" aria-label="Open shopping bag" class="min-h-[28px] flex items-center gap-1.5 hover:opacity-65 transition-opacity">
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M6 8h12l1 12H5L6 8z" stroke-linejoin="round" />
+              <path d="M9 8V6a3 3 0 016 0v2" stroke-linecap="round" />
+            </svg>
+            <span class="font-semibold tracking-[0.16em]">CART (<span id="header-bag-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Collection Strip (<768px) -->
+      <nav aria-label="Mobile collection filter" class="md:hidden border-t border-[#F1F3F6] bg-white px-4 h-8 flex items-center justify-center gap-6 text-[8.5px] tracking-[0.2em]">
+        <button type="button" onclick="setCollectionFilter('ALL')" data-col="ALL" aria-pressed="true" class="col-btn font-bold text-[#111111] transition-colors">ALL (14)</button>
+        <button type="button" onclick="setCollectionFilter('TRADITIONAL')" data-col="TRADITIONAL" aria-pressed="false" class="col-btn font-medium text-[#8A909A] hover:text-[#111111] transition-colors">TRADITIONAL (7)</button>
+        <button type="button" onclick="setCollectionFilter('MODERN')" data-col="MODERN" aria-pressed="false" class="col-btn font-medium text-[#8A909A] hover:text-[#111111] transition-colors">MODERN (7)</button>
+      </nav>
+
+      <!-- Row 2: 14 Dress Category Pills (Synced with Active Collection & Current Runway Look) -->
+      <nav aria-label="Dress categories" class="border-t border-[#F1F3F6] bg-[#FAFBFD] overflow-x-auto no-scrollbar">
+        <div id="category-pills-row" class="px-5 sm:px-8 h-9 flex items-center justify-start xl:justify-center gap-5 sm:gap-6 text-[8.5px] font-medium tracking-[0.18em] text-[#7A8089] whitespace-nowrap min-w-max mx-auto">
+          <!-- Category buttons injected dynamically in exact look order -->
+        </div>
+      </nav>
+    </header>
+
+    <!-- LOCKED 100VH SPLIT-SCREEN BODY ON DESKTOP, STACKED ON MOBILE -->
+    <main class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
+
+      <!-- LEFT 73% STAGE: COOL STUDIO CYCLORAMA & 3D-2D RUNWAY LINE -->
+      <section id="runway-stage" class="runway-cyclorama relative w-full lg:w-[73%] h-[600px] sm:h-[640px] lg:h-full flex flex-col justify-between p-6 sm:p-10 lg:p-11 overflow-hidden select-none cursor-grab active:cursor-grabbing">
+
+        <!-- Top-Left Editorial Header (z-30 sits cleanly above runway models) -->
+        <div class="relative z-30 max-w-[295px] sm:max-w-[320px] pointer-events-none bg-[#F6F8FB]/82 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none px-2.5 py-2 sm:p-0 -mx-2.5 sm:mx-0 rounded-sm">
+          <h2 id="runway-season-heading" class="text-[17px] sm:text-[21px] font-light tracking-[0.26em] text-[#222222] uppercase leading-tight">
+            SOUTH INDIAN ATELIER
+          </h2>
+          <p id="runway-editorial-desc" class="mt-2.5 text-[10px] sm:text-[11px] leading-[1.65] text-[#666D77] font-normal transition-opacity duration-300">
+            Handwoven Kanjeevaram mulberry silk draped in luminous emerald and antique temple zari, styled with classic gold jhumkas.
+          </p>
+        </div>
+
+        <!-- 3D-2D CONTINUOUS SCROLL-DRIVEN CHARACTER LINE -->
+        <div id="runway-line-container" class="absolute inset-0 z-10 overflow-hidden">
+          <!-- 14 Look Nodes injected by JS in exact sequential order -->
+        </div>
+
+        <!-- Bottom Bar: LOOK XX + SHOP THE LOOK (Left) & Scroll Hint + Progress Ticks (Right) -->
+        <div class="relative z-30 flex items-end justify-between mt-auto gap-4 pointer-events-none">
+          <div class="pointer-events-auto bg-[#F8F9FB]/80 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none px-2.5 py-1.5 sm:p-0 -mx-2.5 sm:mx-0 rounded-sm">
+            <h1 id="runway-look-label" class="text-[20px] sm:text-[26px] font-bold tracking-[0.28em] text-[#111111] uppercase">
+              LOOK 01
+            </h1>
+            <button type="button" onclick="openStudioForCurrentLook(this)" class="mt-1 inline-block text-[9.5px] font-semibold tracking-[0.22em] text-[#111111] border-b border-[#111111] pb-0.5 hover:opacity-55 transition-opacity uppercase">
+              SHOP THE LOOK
+            </button>
+          </div>
+
+          <!-- Scroll Hint & Interactive Progress Ticks -->
+          <div class="pointer-events-auto flex flex-col items-end gap-2 bg-[#F8F9FB]/80 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none px-2 py-1.5 sm:p-0 rounded-sm">
+            <span class="hidden sm:inline text-[8.5px] font-medium tracking-[0.24em] text-[#6B727C] uppercase">
+              SCROLL OR DRAG TO WALK THE LINE
+            </span>
+            <div id="runway-ticks" class="flex items-center gap-1" role="group" aria-label="Runway look selector">
+              <!-- Ticks injected by JS in exact order -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT 27% SIDE PANEL: SYNCHRONIZED COSTUME BREAKDOWN & FLAT-LAY RAIL -->
+      <aside aria-label="Look garment breakdown" class="w-full lg:w-[27%] bg-white border-t lg:border-t-0 lg:border-l border-[#ECEEF2] flex flex-col lg:h-full">
+        <!-- Compact Active Costume Info Banner -->
+        <div id="rail-costume-banner" class="px-5 xl:px-6 py-3.5 border-b border-[#F0F2F5] bg-[#FAFBFD] shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <span id="rail-look-tag" class="text-[8.5px] font-semibold tracking-[0.24em] text-[#7A8089] uppercase">LOOK 01 · SAREE</span>
+            <span id="rail-silhouette-tag" class="text-[8px] font-medium tracking-[0.18em] text-[#8E95A0] uppercase">TRADITIONAL</span>
+          </div>
+          <h3 id="rail-costume-title" class="mt-1 text-[11.5px] font-semibold tracking-[0.14em] text-[#111111] uppercase">
+            Kanjeevaram Zari Silk Saree
+          </h3>
+          <p id="rail-fabric-tag" class="mt-0.5 text-[10px] text-[#7A8089]">
+            100% Pure Kanchipuram Mulberry Silk &amp; Zari
+          </p>
+        </div>
+
+        <!-- Vertically Stacked Garment Cards -->
+        <div id="garment-rail" class="flex-1 overflow-y-auto rail-scroll divide-y divide-[#F0F2F5]">
+          <!-- Populated dynamically per active foreground look -->
+        </div>
+      </aside>
+    </main>
+  </div>
+
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: 3-ANGLE STUDIO DETAIL SHOWCASE (CONTINUES SAME IMAGE & ORDER)   -->
+  <!-- ======================================================================= -->
+  <div
+    id="studio-view"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="studio-title"
+    class="hidden fixed inset-0 z-50 studio-cyclorama studio-3d-viewport w-screen h-screen overflow-y-auto md:overflow-hidden select-none"
+    inert
+  >
+
+    <!-- Top-Left Brand Header -->
+    <button type="button" onclick="closeStudioView()" class="fixed top-5 left-5 sm:top-8 sm:left-10 z-[60] text-left group bg-[#EBECED]/85 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none px-2.5 py-1.5 md:p-0 rounded-sm">
+      <span class="block text-[13px] sm:text-[14px] font-bold tracking-[0.24em] text-[#111111] group-hover:opacity-65 transition-opacity">
+        STYLERACK
+      </span>
+      <span class="block text-[8px] font-semibold tracking-[0.22em] text-[#555960] group-hover:text-[#111111] transition-colors uppercase mt-1">
+        &larr; BACK TO RUNWAY
+      </span>
+    </button>
+
+    <!-- Top-Right Minimal Thin-Stroke Circular Close Button -->
+    <button type="button" id="studio-close-btn" onclick="closeStudioView()" aria-label="Return to Runway" class="fixed top-5 right-5 sm:top-8 sm:right-10 z-[60] w-9 h-9 rounded-full border-[1.3px] border-[#111111] bg-[#EBECED]/80 md:bg-transparent flex items-center justify-center hover:bg-[#111111] hover:text-white transition-all group">
+      <span aria-hidden="true" class="text-sm font-light md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity leading-none">&times;</span>
+    </button>
+
+    <!-- 3-PLANE 3D MULTI-ANGLE STUDIO COMPOSITION (SAME LOOK IMAGE ACROSS ALL PLANES) -->
+    <div id="studio-3d-world" class="studio-3d-world relative z-10 pointer-events-none w-full min-h-full md:h-full pt-20 pb-24 px-5 md:p-0 flex flex-col md:block gap-5">
+
+      <!-- PLANE 1: BACK-LEFT FULL-BODY VIEW (translateZ(-160px)) -->
+      <div id="studio-plane-1" class="studio-plane hidden lg:flex flex-col items-center justify-end left-[3%] xl:left-[6%] bottom-[13%] w-[18vw] max-w-[235px] h-[58vh] pointer-events-none">
+        <div id="studio-svg-front" class="w-full h-full flex items-end justify-center">
+          <img id="studio-img-front" src="" alt="" onerror="handleImgError(this, 'model')" class="studio-photo-blend w-full h-full" />
+        </div>
+        <div class="floor-shadow w-[58%] h-3.5 -mt-2"></div>
+      </div>
+
+      <!-- PLANE 2: GIANT PALE SERIF WATERMARK (translateZ(-80px)) -->
+      <div id="studio-plane-2" class="studio-plane hidden md:flex inset-0 items-center justify-center pointer-events-none">
+        <div id="studio-watermark" class="studio-watermark-text">Saree</div>
+      </div>
+
+      <!-- PLANE 3: FOREGROUND LEFT-CENTER CLOSE-UP OF SAME LOOK (translateZ(+120px)) -->
+      <div id="studio-plane-3" class="studio-plane relative md:absolute md:left-[6%] lg:left-[14%] xl:left-[16%] md:bottom-0 w-full md:w-[34vw] lg:w-[29vw] max-w-[400px] mx-auto md:mx-0 h-[40vh] min-h-[260px] max-h-[360px] md:max-h-none md:h-[82vh] flex items-end justify-center pointer-events-none">
+        <div id="studio-svg-closeup" class="w-full h-full flex items-end justify-center">
+          <img id="studio-img-closeup" src="" alt="" onerror="handleImgError(this, 'model')" class="studio-closeup-feather w-full h-full" />
+        </div>
+      </div>
+
+      <!-- PLANE 4: RIGHT-CENTER EDITORIAL DETAILS & PURCHASE BLOCK (translateZ(+150px)) -->
+      <div id="studio-plane-4" class="studio-plane pointer-events-auto relative md:absolute md:right-[8%] lg:right-[22%] xl:right-[25%] md:top-1/2 w-full md:w-[290px] lg:w-[300px] z-30">
+        <div class="bg-[#F2F3F5]/92 md:bg-[#EBECED]/70 backdrop-blur-sm p-5 md:p-4 rounded-sm border border-neutral-300/60 md:border-transparent">
+          <!-- Micro Header "— LOOK XX · CATEGORY" -->
+          <div class="flex items-center gap-2 text-[8.5px] font-semibold tracking-[0.24em] text-[#6E7279] uppercase">
+            <span class="w-3.5 h-px bg-[#6E7279]"></span>
+            <span id="studio-look-eyebrow">LOOK 01 · SAREE</span>
+          </div>
+
+          <!-- Bold Costume / Piece Name -->
+          <h2 id="studio-title" class="mt-2 text-[17px] sm:text-[19px] font-bold tracking-[-0.01em] text-[#111111] leading-snug">
+            Kanjeevaram Zari Silk Saree
+          </h2>
+
+          <!-- Selectable Pieces Within the Active Look -->
+          <div id="studio-piece-selector" class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Pieces in this look">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Fabric & Tailoring Copy -->
+          <p id="studio-desc" class="mt-2.5 text-[10.5px] sm:text-[11px] leading-[1.65] text-[#555A62] font-normal">
+            Handwoven in Kanchipuram from lustrous mulberry silk with traditional temple border motifs and pure zari pallu craftsmanship.
+          </p>
+
+          <!-- Interactive Size Pills & Exact Piece Price -->
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <div id="studio-sizes" class="flex items-center gap-1.5" role="group" aria-label="Select size">
+              <!-- XS S M L XL injected by JS -->
+            </div>
+            <span id="studio-price" class="text-[13px] font-semibold tracking-[0.1em] text-[#111111]">$640</span>
+          </div>
+
+          <!-- ADD TO CART + Wishlist -->
+          <div class="mt-4 flex items-center gap-2.5">
+            <button type="button" onclick="addStudioCostumeToBag()" class="flex-1 bg-[#111111] text-white text-[9.5px] font-semibold tracking-[0.24em] py-3 px-4 hover:bg-neutral-800 active:scale-[0.99] transition-all uppercase">
+              ADD TO CART
+            </button>
+            <button type="button" id="studio-wish-btn" onclick="toggleStudioWishlist()" aria-label="Save piece to wishlist" aria-pressed="false" class="w-10 h-10 border border-neutral-400/70 hover:border-[#111111] flex items-center justify-center transition-colors">
+              <svg id="studio-wish-icon" aria-hidden="true" class="w-4 h-4 text-[#111111]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M12 20.5s-7.5-4.8-9.5-9.2C1.1 8.1 3 5 6.2 5c2 0 3.5 1.1 4.3 2.4h3c.8-1.3 2.3-2.4 4.3-2.4 3.2 0 5.1 3.1 3.7 6.3-2 4.4-9.5 9.2-9.5 9.2z" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLANE 5: FAR-RIGHT FULL-SILHOUETTE VIEW OF SAME LOOK (translateZ(-60px)) -->
+      <div id="studio-plane-5" class="studio-plane hidden lg:flex flex-col items-center justify-end right-[2%] xl:right-[3%] bottom-[13%] w-[15vw] max-w-[210px] h-[58vh] pointer-events-none">
+        <div id="studio-svg-back" class="w-full h-full flex items-end justify-center">
+          <img id="studio-img-back" src="" alt="" onerror="handleImgError(this, 'model')" class="studio-photo-blend w-full h-full" />
+        </div>
+        <div class="floor-shadow w-[54%] h-3.5 -mt-2"></div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM DOCK: SIGNATURE OLIVE-SAGE CONTROL BAR (LEFT) & CHEVRONS (RIGHT) -->
+    <div class="fixed bottom-4 left-4 right-4 sm:bottom-8 sm:left-10 sm:right-10 z-[60] flex items-center justify-between gap-3 pointer-events-none">
+      <!-- Left: Olive Bar + Care Popover Anchor -->
+      <div id="studio-care-anchor" class="relative pointer-events-auto min-w-0">
+        <!-- Upward Fabric, Fit & Care Specification Popover -->
+        <div id="studio-care-popover" role="region" aria-label="Fabric, Fit and Care" class="hidden absolute bottom-full left-0 mb-3 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-md border border-neutral-200 shadow-2xl p-5 text-left">
+          <div class="flex items-center justify-between pb-2.5 border-b border-neutral-100">
+            <span class="text-[9px] font-bold tracking-[0.24em] text-[#111111] uppercase">FABRIC, FIT &amp; CARE</span>
+            <button type="button" onclick="closeCarePopover()" aria-label="Close fabric and care details" class="text-neutral-500 hover:text-[#111111] w-6 h-6 flex items-center justify-center text-sm leading-none">&times;</button>
+          </div>
+          <p id="popover-fabric" class="mt-3 text-[11px] leading-relaxed text-neutral-600"></p>
+          <div class="mt-3 pt-3 border-t border-neutral-100 text-[10px] text-neutral-500 space-y-1">
+            <p><strong class="text-neutral-800 font-semibold">Category:</strong> <span id="popover-silhouette"></span></p>
+            <p><strong class="text-neutral-800 font-semibold">Care:</strong> Specialist dry clean only</p>
+            <p><strong class="text-neutral-800 font-semibold">Craft:</strong> Chennai &amp; Bengaluru Atelier</p>
+          </div>
+        </div>
+
+        <div class="inline-flex items-stretch shadow-lg max-w-full">
+          <!-- Main Olive Bar -->
+          <button type="button" id="studio-care-toggle" onclick="toggleCarePopover()" aria-expanded="false" aria-controls="studio-care-popover" class="bg-oliveBar hover:bg-[#45543D] transition-colors text-white/95 px-3.5 sm:px-6 h-11 sm:h-12 flex items-center gap-3 sm:gap-5 text-[10px] tracking-[0.18em] min-w-0">
+            <span class="flex items-center gap-2 font-medium shrink-0">
+              <span id="studio-bar-index">01</span>
+              <span class="w-4 sm:w-7 h-px bg-white/45 inline-block"></span>
+              <span id="studio-bar-total" class="text-white/60">14</span>
+            </span>
+            <span id="studio-bar-name" class="font-normal tracking-[0.1em] truncate max-w-[110px] sm:max-w-[190px]">
+              Kanjeevaram Zari Silk Saree
+            </span>
+          </button>
+
+          <!-- Darker Right Menu Tab (#3D4C35) with 3 Vertical Dots -->
+          <button type="button" onclick="toggleCarePopover()" aria-label="Toggle fabric, fit and care" aria-expanded="false" aria-controls="studio-care-popover" class="studio-care-trigger bg-oliveCap hover:bg-[#313E2A] transition-colors text-white/90 w-9 sm:w-10 h-11 sm:h-12 flex items-center justify-center shrink-0">
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="5.5" r="1.4" />
+              <circle cx="12" cy="12" r="1.4" />
+              <circle cx="12" cy="18.5" r="1.4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Minimal Navigation Chevrons (< >) -->
+      <div class="pointer-events-auto flex items-center gap-2 sm:gap-5 shrink-0 bg-[#EBECED]/75 sm:bg-transparent backdrop-blur-sm sm:backdrop-blur-none px-1.5 py-1 sm:p-0 rounded-full">
+        <button type="button" onclick="cycleStudioLook(-1)" aria-label="Previous look" class="w-9 h-9 flex items-center justify-center text-[#111111] hover:opacity-45 transition-opacity">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" onclick="cycleStudioLook(1)" aria-label="Next look" class="w-9 h-9 flex items-center justify-center text-[#111111] hover:opacity-45 transition-opacity">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER                                          -->
+  <!-- ======================================================================= -->
+  <div id="bag-overlay" onclick="closeBagDrawer()" class="hidden fixed inset-0 bg-black/30 backdrop-blur-[2px] z-[60] transition-opacity"></div>
+  <aside
+    id="bag-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bag-drawer-title"
+    aria-hidden="true"
+    inert
+    class="hidden fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex-col"
+  >
+    <div class="px-6 h-16 border-b border-neutral-100 flex items-center justify-between">
+      <h2 id="bag-drawer-title" class="text-[11px] font-bold tracking-[0.24em] uppercase">SHOPPING BAG (<span id="drawer-bag-count">0</span>)</h2>
+      <button type="button" id="bag-close-btn" onclick="closeBagDrawer()" aria-label="Close shopping bag" class="text-neutral-500 hover:text-[#111111] w-8 h-8 flex items-center justify-center text-xl leading-none">&times;</button>
+    </div>
+    <div id="bag-items-list" class="flex-1 overflow-y-auto px-6 py-6 space-y-5">
+      <!-- Bag items injected by JS -->
+    </div>
+    <div class="p-6 border-t border-neutral-100 bg-[#FAFBFD]">
+      <div class="flex items-center justify-between text-[11px] tracking-[0.18em] mb-4">
+        <span class="text-neutral-500 uppercase">SUBTOTAL</span>
+        <span id="bag-subtotal" class="font-bold text-[#111111]">$0</span>
+      </div>
+      <button type="button" onclick="mockCheckout()" class="w-full bg-[#111111] text-white text-[10px] font-semibold tracking-[0.24em] py-3.5 hover:bg-neutral-800 transition-colors uppercase">
+        PROCEED TO CHECKOUT
+      </button>
+    </div>
+  </aside>
+
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OVER WISHLIST DRAWER                                              -->
+  <!-- ======================================================================= -->
+  <div id="wishlist-overlay" onclick="closeWishlistDrawer()" class="hidden fixed inset-0 bg-black/30 backdrop-blur-[2px] z-[60] transition-opacity"></div>
+  <aside
+    id="wishlist-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wishlist-drawer-title"
+    aria-hidden="true"
+    inert
+    class="hidden fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex-col"
+  >
+    <div class="px-6 h-16 border-b border-neutral-100 flex items-center justify-between">
+      <h2 id="wishlist-drawer-title" class="text-[11px] font-bold tracking-[0.24em] uppercase">WISHLIST (<span id="drawer-wish-count">0</span>)</h2>
+      <button type="button" id="wishlist-close-btn" onclick="closeWishlistDrawer()" aria-label="Close wishlist" class="text-neutral-500 hover:text-[#111111] w-8 h-8 flex items-center justify-center text-xl leading-none">&times;</button>
+    </div>
+    <div id="wishlist-items-list" class="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+      <!-- Saved items injected by JS -->
+    </div>
+  </aside>
+
+
+  <!-- ======================================================================= -->
+  <!-- QUICK SEARCH OVERLAY MODAL                                              -->
+  <!-- ======================================================================= -->
+  <div
+    id="search-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Search garments"
+    aria-hidden="true"
+    inert
+    class="hidden fixed inset-0 z-[80] bg-black/35 backdrop-blur-sm flex items-start justify-center pt-20 px-4"
+  >
+    <div id="search-panel" class="w-full max-w-lg bg-white shadow-2xl border border-neutral-200 overflow-hidden">
+      <div class="flex items-center px-5 h-14 border-b border-neutral-100 gap-3">
+        <svg aria-hidden="true" class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="M20 20l-4-4" stroke-linecap="round" />
+        </svg>
+        <label for="search-input" class="sr-only">Search garments and categories</label>
+        <input
+          id="search-input"
+          type="text"
+          oninput="renderSearch(this.value)"
+          placeholder="Search saree, half saree, lehenga, kurti, bodycon..."
+          class="flex-1 text-xs tracking-[0.08em] outline-none bg-transparent placeholder:text-neutral-400"
+        />
+        <button type="button" onclick="closeSearchModal()" aria-label="Close search" class="text-neutral-500 hover:text-[#111111] w-8 h-8 flex items-center justify-center text-lg leading-none">&times;</button>
+      </div>
+      <div id="search-results" class="max-h-80 overflow-y-auto divide-y divide-neutral-100 p-2">
+        <!-- Search results injected by JS -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================= -->
+  <!-- MINIMAL TOAST NOTIFICATION                                              -->
+  <!-- ======================================================================= -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-7 left-1/2 -translate-x-1/2 z-[90] bg-[#111111] text-white px-5 py-2.5 shadow-xl">
+    <span id="toast-msg" class="text-[10px] font-medium tracking-[0.2em] uppercase whitespace-nowrap"></span>
+  </div>
+
+</body>
+</html>
